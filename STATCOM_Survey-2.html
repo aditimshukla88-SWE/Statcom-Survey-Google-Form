@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STATCOM in India — Market Survey</title>
+<style>
+  :root{
+    --purple:#5B2A86;
+    --purple-dark:#3F1C5E;
+    --purple-pale:#F3EBFA;
+    --ink:#1F1B24;
+    --grey:#5F6368;
+    --line:#E0E0E0;
+    --card:#FFFFFF;
+    --bg:#F4F1F8;
+    --danger:#B3261E;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Segoe UI', Roboto, Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding-bottom:60px;
+  }
+  .top-bar{
+    height:10px;
+    background:linear-gradient(90deg, var(--purple), #8E5FBF);
+  }
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:24px 16px 40px;
+  }
+  .header-card{
+    background:var(--card);
+    border-radius:10px;
+    border-top:10px solid var(--purple);
+    padding:28px 28px 22px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.12);
+    margin-bottom:20px;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:1.5px;
+    font-size:11px;
+    color:var(--purple);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  h1{
+    font-size:24px;
+    margin:0 0 8px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .desc{
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--grey);
+    margin:0 0 10px;
+  }
+  .meta-row{
+    font-size:12.5px;
+    color:var(--purple);
+    font-weight:600;
+    margin-top:14px;
+  }
+  .required-note{
+    font-size:12.5px;
+    color:var(--danger);
+    margin-top:10px;
+  }
+  .card{
+    background:var(--card);
+    border-radius:10px;
+    padding:22px 28px;
+    box-shadow:0 1px 3px rgba(0,0,0,0.10);
+    margin-bottom:16px;
+    border:1px solid transparent;
+  }
+  .section-title{
+    font-size:16px;
+    font-weight:700;
+    color:var(--purple-dark);
+    margin:0 0 4px;
+  }
+  .section-sub{
+    font-size:12.5px;
+    color:var(--grey);
+    margin:0 0 6px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:14px;
+  }
+  .q-block{
+    margin-top:20px;
+  }
+  .q-title{
+    font-size:15px;
+    font-weight:500;
+    margin-bottom:2px;
+  }
+  .q-title .star{ color:var(--danger); margin-left:2px; }
+  .q-hint{
+    font-size:12px;
+    color:var(--grey);
+    margin-bottom:10px;
+  }
+  .option{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 4px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+  }
+  .option:hover{ background:var(--purple-pale); }
+  .option input{
+    accent-color:var(--purple);
+    width:17px;
+    height:17px;
+    cursor:pointer;
+  }
+  textarea, input[type=text]{
+    width:100%;
+    border:none;
+    border-bottom:1px solid var(--line);
+    padding:8px 4px;
+    font-size:14px;
+    font-family:inherit;
+    outline:none;
+    background:transparent;
+  }
+  textarea:focus, input[type=text]:focus{
+    border-bottom:2px solid var(--purple);
+  }
+  textarea{ resize:vertical; min-height:70px; }
+  .scale-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:6px;
+    margin-top:6px;
+  }
+  .scale-item{
+    flex:1;
+    text-align:center;
+    font-size:12px;
+    color:var(--grey);
+  }
+  .scale-item input{
+    display:block;
+    margin:0 auto 6px;
+    accent-color:var(--purple);
+    width:18px;
+    height:18px;
+    cursor:pointer;
+  }
+  .scale-caption{
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--grey);
+    margin-top:4px;
+  }
+  .err{
+    display:none;
+    color:var(--danger);
+    font-size:12.5px;
+    margin-top:6px;
+  }
+  .q-block.invalid .err{ display:block; }
+  .q-block.invalid .q-title{ color:var(--danger); }
+  .footer-actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:8px;
+    padding:4px 4px;
+  }
+  .submit-btn{
+    background:var(--purple);
+    color:#fff;
+    border:none;
+    padding:10px 26px;
+    border-radius:6px;
+    font-size:14.5px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .15s ease;
+  }
+  .submit-btn:hover{ background:var(--purple-dark); }
+  .submit-btn:disabled{ background:#B9A6D1; cursor:not-allowed; }
+  .clear-link{
+    color:var(--purple);
+    font-size:13.5px;
+    cursor:pointer;
+    background:none;
+    border:none;
+  }
+  .status{
+    font-size:12.5px;
+    color:var(--grey);
+    margin-top:14px;
+    text-align:right;
+  }
+  .success-screen{
+    display:none;
+    background:var(--card);
+    border-radius:10px;
+    border-top:10px solid var(--purple);
+    padding:48px 32px;
+    text-align:center;
+    box-shadow:0 1px 3px rgba(0,0,0,0.12);
+  }
+  .success-screen .check{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--purple-pale);
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 18px;
+    font-size:28px;
+    color:var(--purple);
+  }
+  .success-screen h2{
+    font-size:20px;
+    margin:0 0 8px;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .success-screen p{
+    color:var(--grey);
+    font-size:14px;
+    line-height:1.6;
+    max-width:440px;
+    margin:0 auto;
+  }
+  .counter{
+    margin-top:22px;
+    font-size:13px;
+    color:var(--purple-dark);
+    font-weight:600;
+  }
+  .again-btn{
+    margin-top:22px;
+    background:transparent;
+    border:1.5px solid var(--purple);
+    color:var(--purple);
+    padding:9px 20px;
+    border-radius:6px;
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .again-btn:hover{ background:var(--purple-pale); }
+  .loading-note{
+    text-align:center;
+    color:var(--grey);
+    font-size:13px;
+    padding:20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+<div class="wrap">
+
+  <div id="formArea">
+    <div class="header-card">
+      <div class="eyebrow">Entrepreneurship Project · Market Research</div>
+      <h1>Market Demand, Challenges &amp; Solutions for STATCOM Adoption in India</h1>
+      <p class="desc">
+        A STATCOM (Static Synchronous Compensator) is a power-electronics device that stabilizes
+        voltage and improves power quality on electrical grids. Demand for it is rising worldwide with
+        renewable energy growth — but adoption in India is held back by cost, import dependency, and
+        awareness gaps. Your answers help identify the real problem and possible solutions.
+      </p>
+      <div class="meta-row">⏱ Takes about 4–5 minutes &nbsp;·&nbsp; 🔒 Responses are recorded anonymously for academic research</div>
+      <div class="required-note">* Required question</div>
+    </div>
+
+    <form id="surveyForm">
+
+      <!-- SECTION A -->
+      <div class="card">
+        <div class="section-title">Section A — About You</div>
+        <div class="section-sub">A little context about who's responding</div>
+
+        <div class="q-block" data-required="false">
+          <div class="q-title">Name (optional)</div>
+          <input type="text" name="name" placeholder="Your answer">
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Your profession / field<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="profession">
+            <label class="option"><input type="radio" name="profession" value="Student"> Student</label>
+            <label class="option"><input type="radio" name="profession" value="Electrical/Electronics Engineer"> Electrical/Electronics Engineer</label>
+            <label class="option"><input type="radio" name="profession" value="Industry Professional"> Industry Professional</label>
+            <label class="option"><input type="radio" name="profession" value="Academician/Faculty"> Academician / Faculty</label>
+            <label class="option"><input type="radio" name="profession" value="Entrepreneur/Business Owner"> Entrepreneur / Business Owner</label>
+            <label class="option"><input type="radio" name="profession" value="Other"> Other</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Are you familiar with STATCOM technology?<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="familiarity">
+            <label class="option"><input type="radio" name="familiarity" value="Yes, I know it well"> Yes, I know it well</label>
+            <label class="option"><input type="radio" name="familiarity" value="Heard of it, not in detail"> I've heard of it but don't know details</label>
+            <label class="option"><input type="radio" name="familiarity" value="Not familiar"> No, I am not familiar with it</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+      </div>
+
+      <!-- SECTION B -->
+      <div class="card">
+        <div class="section-title">Section B — Market Demand</div>
+        <div class="section-sub">How big is the opportunity, in your view?</div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">How much demand does STATCOM have in India's power/industrial sector?<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="demand_level">
+            <label class="option"><input type="radio" name="demand_level" value="Very High"> Very High</label>
+            <label class="option"><input type="radio" name="demand_level" value="High"> High</label>
+            <label class="option"><input type="radio" name="demand_level" value="Moderate"> Moderate</label>
+            <label class="option"><input type="radio" name="demand_level" value="Low"> Low</label>
+            <label class="option"><input type="radio" name="demand_level" value="Not Sure"> Not Sure</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Which sectors need STATCOM the most in India?<span class="star">*</span></div>
+          <div class="q-hint">Select all that apply</div>
+          <div class="options" data-type="checkbox" data-name="sectors">
+            <label class="option"><input type="checkbox" name="sectors" value="Renewable Energy (Solar/Wind)"> Renewable Energy (Solar/Wind) Plants</label>
+            <label class="option"><input type="checkbox" name="sectors" value="Steel & Heavy Industries"> Steel &amp; Heavy Industries</label>
+            <label class="option"><input type="checkbox" name="sectors" value="Railways/Metro Electrification"> Railways / Metro Electrification</label>
+            <label class="option"><input type="checkbox" name="sectors" value="Power T&D Utilities"> Power Transmission &amp; Distribution Utilities</label>
+            <label class="option"><input type="checkbox" name="sectors" value="Data Centers"> Data Centers</label>
+            <label class="option"><input type="checkbox" name="sectors" value="Other"> Other</label>
+          </div>
+          <div class="err">Please select at least one option.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Are Indian industries currently aware of STATCOM's benefits?<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="awareness">
+            <label class="option"><input type="radio" name="awareness" value="Yes, widely aware"> Yes, widely aware</label>
+            <label class="option"><input type="radio" name="awareness" value="Partially aware"> Partially aware</label>
+            <label class="option"><input type="radio" name="awareness" value="Not aware at all"> Not aware at all</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+      </div>
+
+      <!-- SECTION C -->
+      <div class="card">
+        <div class="section-title">Section C — Challenges in India</div>
+        <div class="section-sub">What's actually blocking adoption?</div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Biggest reasons STATCOM hasn't scaled in India<span class="star">*</span></div>
+          <div class="q-hint">Select all that apply</div>
+          <div class="options" data-type="checkbox" data-name="challenges">
+            <label class="option"><input type="checkbox" name="challenges" value="High import cost/no local manufacturing"> High import cost / lack of local manufacturing</label>
+            <label class="option"><input type="checkbox" name="challenges" value="High initial investment"> High initial investment for industries</label>
+            <label class="option"><input type="checkbox" name="challenges" value="Lack of skilled technicians"> Lack of skilled technicians</label>
+            <label class="option"><input type="checkbox" name="challenges" value="Lack of govt incentives/policy"> Lack of government incentives / policy support</label>
+            <label class="option"><input type="checkbox" name="challenges" value="Low awareness"> Low awareness among end users</label>
+            <label class="option"><input type="checkbox" name="challenges" value="Complex maintenance"> Complex maintenance requirements</label>
+            <label class="option"><input type="checkbox" name="challenges" value="Other"> Other</label>
+          </div>
+          <div class="err">Please select at least one option.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Rate the impact of import dependency on STATCOM's growth in India<span class="star">*</span></div>
+          <div class="scale-row" data-type="scale" data-name="import_impact">
+            <label class="scale-item"><input type="radio" name="import_impact" value="1"><span>1</span></label>
+            <label class="scale-item"><input type="radio" name="import_impact" value="2"><span>2</span></label>
+            <label class="scale-item"><input type="radio" name="import_impact" value="3"><span>3</span></label>
+            <label class="scale-item"><input type="radio" name="import_impact" value="4"><span>4</span></label>
+            <label class="scale-item"><input type="radio" name="import_impact" value="5"><span>5</span></label>
+          </div>
+          <div class="scale-caption"><span>Low impact</span><span>Very high impact</span></div>
+          <div class="err">Please select a value on the scale.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Do current government policies support local STATCOM manufacturing?<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="policy_support">
+            <label class="option"><input type="radio" name="policy_support" value="Yes, sufficiently"> Yes, sufficiently</label>
+            <label class="option"><input type="radio" name="policy_support" value="Somewhat, needs improvement"> Somewhat, but needs improvement</label>
+            <label class="option"><input type="radio" name="policy_support" value="No, insufficient"> No, insufficient support</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+      </div>
+
+      <!-- SECTION D -->
+      <div class="card">
+        <div class="section-title">Section D — Solutions &amp; Suggestions</div>
+        <div class="section-sub">What would actually fix this?</div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Which solution would help STATCOM adoption grow fastest in India?<span class="star">*</span></div>
+          <div class="q-hint">Select all that apply</div>
+          <div class="options" data-type="checkbox" data-name="solutions">
+            <label class="option"><input type="checkbox" name="solutions" value="Govt subsidy/incentive schemes"> Government subsidy / incentive schemes</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Make in India manufacturing push"> 'Make in India' local manufacturing push</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Skill development/training programs"> Skill development &amp; technical training programs</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Awareness campaigns"> Awareness campaigns for industries</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Public-private partnerships"> Public-private partnership models</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Reduced import duties"> Reducing import duties on components</label>
+            <label class="option"><input type="checkbox" name="solutions" value="Other"> Other</label>
+          </div>
+          <div class="err">Please select at least one option.</div>
+        </div>
+
+        <div class="q-block" data-required="true">
+          <div class="q-title">Would you support/invest in a startup building affordable, indigenous STATCOM units?<span class="star">*</span></div>
+          <div class="options" data-type="radio" data-name="invest_interest">
+            <label class="option"><input type="radio" name="invest_interest" value="Yes, definitely"> Yes, definitely</label>
+            <label class="option"><input type="radio" name="invest_interest" value="Maybe, need more info"> Maybe, need more information</label>
+            <label class="option"><input type="radio" name="invest_interest" value="No"> No</label>
+          </div>
+          <div class="err">Please select one option.</div>
+        </div>
+
+        <div class="q-block" data-required="false">
+          <div class="q-title">Any suggestions on making STATCOM more accessible in India?</div>
+          <div class="q-hint">Open-ended, optional</div>
+          <textarea name="suggestions" placeholder="Your answer"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="footer-actions">
+          <button type="submit" class="submit-btn" id="submitBtn">Submit</button>
+          <button type="button" class="clear-link" id="clearBtn">Clear form</button>
+        </div>
+        <div class="status" id="statusMsg"></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="success-screen" id="successScreen">
+    <div class="check">✓</div>
+    <h2>Your response has been recorded</h2>
+    <p>Thank you for contributing to this research on STATCOM adoption in India. Your input will help shape the challenges &amp; solutions analysis for this entrepreneurship project.</p>
+    <div class="counter" id="responseCounter"></div>
+    <br>
+    <button class="again-btn" id="againBtn">Submit another response</button>
+  </div>
+
+</div>
+
+<script>
+const form = document.getElementById('surveyForm');
+const formArea = document.getElementById('formArea');
+const successScreen = document.getElementById('successScreen');
+const statusMsg = document.getElementById('statusMsg');
+const submitBtn = document.getElementById('submitBtn');
+
+function getVal(name){
+  const els = form.querySelectorAll(`[name="${name}"]`);
+  if(!els.length) return null;
+  if(els[0].type === 'checkbox'){
+    return Array.from(els).filter(e=>e.checked).map(e=>e.value);
+  }
+  if(els[0].type === 'radio'){
+    const checked = Array.from(els).find(e=>e.checked);
+    return checked ? checked.value : null;
+  }
+  return els[0].value.trim();
+}
+
+function validate(){
+  let allValid = true;
+  const blocks = form.querySelectorAll('.q-block[data-required="true"]');
+  blocks.forEach(block=>{
+    const opts = block.querySelector('[data-name]');
+    const name = opts.getAttribute('data-name');
+    const type = opts.getAttribute('data-type');
+    let val = getVal(name);
+    let valid = type === 'checkbox' ? (val && val.length>0) : !!val;
+    block.classList.toggle('invalid', !valid);
+    if(!valid) allValid = false;
+  });
+  return allValid;
+}
+
+form.addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(!validate()){
+    statusMsg.textContent = 'Please answer all required questions marked with *';
+    const firstInvalid = form.querySelector('.q-block.invalid');
+    if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+    return;
+  }
+  statusMsg.textContent = '';
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  const response = {
+    name: getVal('name') || '',
+    profession: getVal('profession'),
+    familiarity: getVal('familiarity'),
+    demand_level: getVal('demand_level'),
+    sectors: getVal('sectors'),
+    awareness: getVal('awareness'),
+    challenges: getVal('challenges'),
+    import_impact: getVal('import_impact'),
+    policy_support: getVal('policy_support'),
+    solutions: getVal('solutions'),
+    invest_interest: getVal('invest_interest'),
+    suggestions: getVal('suggestions') || '',
+    submitted_at: new Date().toISOString()
+  };
+
+  const key = 'statcom_survey:response:' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+
+  try{
+    await window.storage.set(key, JSON.stringify(response), true);
+    let count = '';
+    try{
+      const list = await window.storage.list('statcom_survey:response:', true);
+      if(list && list.keys) count = list.keys.length;
+    }catch(err){}
+    document.getElementById('responseCounter').textContent = count ? `Total responses so far: ${count}` : '';
+    formArea.style.display = 'none';
+    successScreen.style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }catch(err){
+    statusMsg.textContent = 'Something went wrong saving your response. Please try again.';
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit';
+  }
+});
+
+document.getElementById('clearBtn').addEventListener('click', ()=>{
+  form.reset();
+  form.querySelectorAll('.q-block').forEach(b=>b.classList.remove('invalid'));
+  statusMsg.textContent = '';
+});
+
+document.getElementById('againBtn').addEventListener('click', ()=>{
+  form.reset();
+  form.querySelectorAll('.q-block').forEach(b=>b.classList.remove('invalid'));
+  successScreen.style.display = 'none';
+  formArea.style.display = 'block';
+  submitBtn.disabled = false;
+  submitBtn.textContent = 'Submit';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
